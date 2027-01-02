@@ -51,7 +51,7 @@ header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset
 .kucukd{padding:4px 12px;font-size:15px;line-height:1.2;flex:none}.kucukd.var{border-color:var(--sus);background:var(--sus)}
 .satir{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--sus)}
 .satir .ac{flex:1;display:flex;align-items:center;gap:10px;min-height:60px;text-align:left;padding:6px 0}
-.satir .gul{pointer-events:none}.satir b{display:block;font-size:17px;font-weight:600}.satir small{display:block;font-size:14px;color:var(--soluk)}
+.satir .gul{pointer-events:none;display:grid;place-items:center}.satir b{display:block;font-size:17px;font-weight:600}.satir small{display:block;font-size:14px;color:var(--soluk)}
 #ara,#sno{width:100%;height:48px;font:inherit;font-size:17px;padding:0 14px;border-radius:8px;border:1px solid var(--altin);background:transparent;color:inherit;margin:0 0 8px}
 #sform{display:flex;gap:8px;align-items:stretch;margin:12px 0}#sform #sno{margin:0;flex:1}#sform .dugme{min-height:48px;flex:none}
 .bilgi{color:var(--soluk);font-size:15px;margin:8px 0}
@@ -65,6 +65,8 @@ header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset
 #okalt{background:linear-gradient(var(--cilt),var(--cilt2));color:var(--ust);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
 #yer{text-align:center;font-size:15px;min-height:24px;margin-bottom:8px}
 #okutus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:end}
+#okutus[hidden]{display:none}#okutus.tek{grid-template-columns:minmax(0,1fr)}
+#okutus [hidden]{display:none}
 #okutus button,#okutus select{height:52px;width:100%;border-radius:10px;background:#ffffff1f;color:var(--ust);font-size:15px;font-weight:600;line-height:1.15;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;padding:2px 6px}
 #okutus select{font-size:16px;font-weight:400}#okutus option{color:#17130b;background:#fffaf0}#okutus button:disabled{opacity:.45}
 #haber{position:fixed;left:16px;right:16px;bottom:calc(128px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--cilt2);color:var(--ust);border:1px solid var(--yaldiz);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;z-index:4}#haber[hidden]{display:none}#haber button{min-height:44px;padding:0 12px;border-radius:8px;background:var(--yaldiz);color:#17130b;font-weight:600;flex:none}
@@ -139,7 +141,7 @@ header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset
 <h3>Arapça yazı boyu</h3><div class="sira"><button class="dugme" id="kucuk">Küçült</button><button class="dugme" id="buyuk">Büyüt</button></div>
 <h3>Okuma hızı</h3><div class="sira" id="hiz"></div>
 <h3>Kaynaklar</h3>
-<p>Arapça metin: <a href="https://tanzil.net">Tanzil Project</a>, Uthmani yazım, değiştirilmedi. Okunuş: Muhammet Abay’ın Çeviriyazı’sı, tanzil.net; Arapçasına uymayan yazım hataları düzeltildi, düzeltilen yer ayetin altında yazar. Meal: Dr. Ali Özek ve diğerleri, <a href="https://quranenc.com/tr/browse/turkish_shahin">QuranEnc.com</a>, sürüm 1.0.1, değiştirilmedi. Sayfa ve cüz başları: Tanzil’in verdiği 604 sayfalık Medine mushafı; başka baskıda sayfa biraz kayabilir. Açıklamalar: Kur’an Yolu, Diyanet İşleri Başkanlığı, <a href="https://kuran.diyanet.gov.tr/tefsir">kendi sitesinde</a> açılır, internet ister. Ses: Nasser Al Qatami, <a href="https://everyayah.com/recitations_ayat.html">EveryAyah</a>. Yazı tipi: Amiri Quran.</p>
+<p>Arapça metin: <a href="https://tanzil.net">Tanzil Project</a>, Uthmani yazım, değiştirilmedi. Okunuş: Muhammet Abay’ın Çeviriyazı’sı, tanzil.net; Arapçasına uymayan yazım hataları düzeltildi, okunuşu değiştiren düzeltme ayetin altında yazar. Meal: Dr. Ali Özek ve diğerleri, <a href="https://quranenc.com/tr/browse/turkish_shahin">QuranEnc.com</a>, sürüm 1.0.1, değiştirilmedi. Sayfa ve cüz başları: Tanzil’in verdiği 604 sayfalık Medine mushafı; başka baskıda sayfa biraz kayabilir. Açıklamalar: Kur’an Yolu, Diyanet İşleri Başkanlığı, <a href="https://kuran.diyanet.gov.tr/tefsir">kendi sitesinde</a> açılır, internet ister. Ses: Nasser Al Qatami, <a href="https://everyayah.com/recitations_ayat.html">EveryAyah</a>. Yazı tipi: Amiri Quran.</p>
 <p>Okunuş yaklaşıktır, doğrusu hocanın okuyuşudur. Okunuştaki nokta durulabilecek yeri gösterir, hoca başka yerde durabilir.</p>
 </div></div>
 <audio id="ses" preload="auto"></audio>
@@ -252,7 +254,7 @@ function fihrist(t){acik=t;const f=$('fihrist');$('yaprak').hidden=true;f.hidden
  else{f.innerHTML=`<p class="bilgi">Medine mushafının sayfaları, 1 ile 604 arası.</p><form id="sform"><input id="sno" type="number" inputmode="numeric" min="1" max="604" placeholder="Sayfa numarası" aria-label="Sayfa numarası"><button class="dugme ana">Aç</button></form><p class="bilgi" id="shata" role="alert"></p>`;
   $('sform').onsubmit=e=>{e.preventDefault();const p=+$('sno').value;if(Number.isInteger(p)&&p>=1&&p<=604)ac(p);else $('shata').textContent='1 ile 604 arasında bir sayı yaz.'}}
  $('kagit').scrollTop=0;okAlt()}
-const okAlt=()=>{document.querySelectorAll('#secme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===acik));const p=D.sayfa;$('onceki').disabled=!p||!acik&&p===1;$('sonraki').disabled=!p||!acik&&p===604;$('onceki').textContent=acik&&p?'Kaldığım sayfa':'Önceki sayfa';$('sonraki').hidden=!!acik;$('gor').hidden=!!acik;if(acik)$('yer').textContent=p?`Kaldığın yer: sayfa ${p}`:'Bir sure, cüz ya da sayfa seç'};
+const okAlt=()=>{document.querySelectorAll('#secme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===acik));const p=D.sayfa;$('onceki').disabled=!p||!acik&&p===1;$('sonraki').disabled=!p||!acik&&p===604;$('onceki').textContent=acik&&p?'Kaldığım sayfa':'Önceki sayfa';$('sonraki').hidden=!!acik;$('okutus').hidden=!!acik&&!p;$('okutus').classList.toggle('tek',!!acik);$('gor').hidden=!!acik;if(acik)$('yer').textContent=p?`Kaldığın yer: sayfa ${p}`:'Bir sure, cüz ya da sayfa seç'};
 async function ac(p,hedef){if(!K)try{await kuranAc()}catch(e){$('yer').textContent='Kuran metni açılamadı. '+(navigator.onLine===false?'İnternet yok, bir kez internetle aç.':e.message);return}
  acik=null;D.sayfa=p;kaydet();const y=$('yaprak'),[s0,n0]=M.sayfa[p-1],son=M.sayfa[p]||[115,1],g=D.gor,bic=D.oku==='ayrintili'?'ayrintili':'sade',gr=[];
  for(let s=s0,n=n0;once([s,n],son)<0;){if(!gr.length||gr.at(-1).s!==s)gr.push({s,a:[]});gr.at(-1).a.push(n);if(++n>M.say[s]){s++;n=1}}
@@ -268,17 +270,19 @@ async function ac(p,hedef){if(!K)try{await kuranAc()}catch(e){$('yer').textConte
    y.append(k);if(hedef&&hedef[0]===s&&hedef[1]===n&&n>1)git=k}}
  $('fihrist').hidden=true;y.hidden=false;const kg=$('kagit');kg.scrollTop=0;if(git&&git!==y.firstChild)kg.scrollTop=git.getBoundingClientRect().top-kg.getBoundingClientRect().top-12;
  const c=cuzu(s0,n0);$('yer').textContent=`Sayfa ${p} / 604, ${c}. cüz`;okAlt()}
+// gorunum ya da yazi degisince okunan ayette kalinir
+const gorunen=()=>{const u=$('kagit').getBoundingClientRect().top;if($('kagit').scrollTop<8)return;const e=[...$('yaprak').querySelectorAll('[data-a]')].find(x=>x.getBoundingClientRect().bottom>u+20);return e&&e.dataset.a.split(':').map(Number)};
 function bolum(b){if(calisiyor)dur();D.bolum=b;kaydet();$('ezberlik').hidden=b!=='ezber';$('okumalik').hidden=b==='ezber';$('bezber').setAttribute('aria-pressed',b==='ezber');$('bokuma').setAttribute('aria-pressed',b!=='ezber');$('haber').hidden=true;
  if(b!=='ezber'){if(D.sayfa&&!acik)ac(D.sayfa);else fihrist(acik||'sure')}else if(V[D.s])ayet()}
 $('bezber').onclick=()=>bolum('ezber');$('bokuma').onclick=()=>bolum('okuma');
 $('secme').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(acik===t&&D.sayfa)ac(D.sayfa);else fihrist(t)};
 $('kagit').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{s,n,ek,ez}=b.dataset;if(s)ac(sayfasi(+s,+n),[+s,+n]);else if(ez)ezberdeAc(+ez);else if(ek){ezbereEkle(+ek);b.outerHTML=ekleD(+ek)}};
 $('onceki').onclick=()=>{if(acik)ac(D.sayfa);else if(D.sayfa>1)ac(D.sayfa-1)};$('sonraki').onclick=()=>{if(D.sayfa<604)ac(D.sayfa+1)};
-$('gor').value=D.gor;$('gor').onchange=e=>{D.gor=e.target.value;ac(D.sayfa)};
+$('gor').value=D.gor;$('gor').onchange=e=>{const h=gorunen();D.gor=e.target.value;ac(D.sayfa,h)};
 function secenek(id,ds,an){$(id).innerHTML=ds.map(([v,t])=>`<button class="dugme" data-v="${v}" aria-pressed="${String(D[an])===String(v)}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;D[an]=an==='oku'?b.dataset.v:+b.dataset.v;kaydet();ciz2();yenile()}}
 function ciz2(){secenek('okunus',[['sade','Sade'],['ayrintili','Ayrıntılı'],['yok','Gösterme']],'oku');secenek('mealsec',[[1,'Göster'],[0,'Gizle']],'meal');secenek('hiz',[[1,'Hocanın hızı'],[.85,'Biraz yavaş'],[.7,'Yavaş']],'hiz');
  $('okaciklama').textContent=D.oku==='ayrintili'?'ḳ, ṣ, ṭ, ḍ, ż kalın okunur. ḥ boğazdan, ḫ hırıltılı h. ẕ ve ŝ peltek z ve s. ` işareti ayın harfi.':D.oku==='sade'?'Yalnız Türkçe harfler. Kalın ve peltek harfler burada ayrılmaz, onları hocadan duy.':''}
-const yenile=()=>{ayet();if(D.bolum!=='ezber'&&!acik&&D.sayfa)ac(D.sayfa)};
+const yenile=()=>{ayet();if(D.bolum!=='ezber'&&!acik&&D.sayfa)ac(D.sayfa,gorunen())};
 let odak=null;function ayarAc(){cikar=0;odak=document.activeElement;ayarCiz();ciz2();$('perde').classList.add('ac');$('kapat').focus()}
 const kapa=()=>{$('perde').classList.remove('ac');odak?.focus?.()};
 /* baglantilar */
